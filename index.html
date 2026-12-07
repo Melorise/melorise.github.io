@@ -1,1 +1,50 @@
-<script>window.location.replace('https://0721.hk')</script>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d12">
+<meta name="description" content="2D.WTF：一个不太正常的二维异常现象博物馆。">
+<title>2D.WTF · 二维异常现象博物馆</title>
+<style>
+:root{--bg:#0b0d12;--ink:#f4f0e8;--muted:#9ca3af;--acid:#d7ff3f;--pink:#ff5c8a;--blue:#63d8ff;--line:#252a35}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}body{margin:0;min-height:100vh;overflow-x:hidden}a{color:inherit}.noise{position:fixed;inset:0;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:screen}.wrap{width:min(1080px,calc(100% - 36px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}.logo{color:var(--acid);letter-spacing:.12em}.status{display:flex;gap:8px;align-items:center}.dot{width:7px;height:7px;background:var(--acid);border-radius:50%;box-shadow:0 0 14px var(--acid)}.hero{padding:11vh 0 7vh;position:relative}.eyebrow{color:var(--pink);font-size:12px;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-family:Georgia,serif;font-size:clamp(54px,12vw,150px);line-height:.84;letter-spacing:-.08em;margin:24px 0 30px;max-width:850px}.hero h1 em{font-style:normal;color:var(--acid)}.intro{max-width:600px;color:var(--muted);font-size:15px;line-height:1.8}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin:20px 0 80px}.card{border:1px solid var(--line);background:#10131a;padding:24px;min-height:260px;position:relative;overflow:hidden}.card:before{content:"";position:absolute;inset:0;background:linear-gradient(125deg,transparent 45%,rgba(215,255,63,.06) 46%,transparent 48%);pointer-events:none}.label{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.artifact{min-height:270px;display:flex;flex-direction:column;justify-content:space-between}.artifact h2{font-family:Georgia,serif;font-size:clamp(28px,4vw,46px);font-weight:400;line-height:1;margin:28px 0 12px;max-width:520px}.artifact p{color:var(--muted);line-height:1.7;font-size:14px;max-width:560px}.artifact-no{color:var(--blue);font-size:12px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}button{font:inherit;border:1px solid var(--acid);background:var(--acid);color:#111;padding:12px 16px;cursor:pointer}button:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--pink)}button.secondary{background:transparent;color:var(--ink);border-color:var(--line)}button.secondary:hover{border-color:var(--blue);box-shadow:4px 4px 0 var(--blue)}.side{display:flex;flex-direction:column;justify-content:space-between}.side .big{font-size:clamp(50px,8vw,90px);color:var(--pink);letter-spacing:-.1em}.side p{color:var(--muted);line-height:1.7;font-size:13px}.foot{border-top:1px solid var(--line);padding:24px 0 50px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:16px}.glitch{animation:glitch .22s steps(2) 2}@keyframes glitch{0%{transform:translate(0)}40%{transform:translate(5px,-2px);text-shadow:-4px 0 var(--pink)}80%{transform:translate(-4px,2px);text-shadow:4px 0 var(--blue)}100%{transform:translate(0)}}@media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding-top:8vh}.foot{flex-direction:column}.top{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<main class="wrap">
+<header class="top"><span class="logo">2D.WTF / ARCHIVE OF SMALL ANOMALIES</span><span class="status"><i class="dot"></i> SYSTEM NOMINAL(ISH)</span></header>
+<section class="hero">
+<div class="eyebrow">A tiny museum for impossible interfaces</div>
+<h1>欢迎进入<br><em>二维异常</em></h1>
+<p class="intro">这里没有产品路线图，也没有登录入口。只有一些不太正常的小东西，等待被你发现。每次刷新，博物馆都会换一件展品。</p>
+</section>
+<section class="grid">
+<article class="card artifact" id="artifact">
+<div><div class="label">TODAY'S SPECIMEN <span class="artifact-no">#001</span></div><h2 id="title">一扇拒绝被打开的门</h2><p id="desc">它说自己是一扇门，但它更像是一个态度。点击“重新观测”，看看它今天愿不愿意配合。</p></div>
+<div class="actions"><button id="observe">重新观测 ↗</button><button class="secondary" id="copy">复制展品编号</button></div>
+</article>
+<aside class="card side"><div><div class="label">VISITOR COUNT</div><div class="big" id="count">000001</div></div><p>计数器只存在于这一刻。它不上传、不追踪、不认识你。关闭页面后，一切归零，像一场很短的梦。</p></aside>
+</section>
+<footer class="foot"><span>2D.WTF · made for curious humans</span><span><a href="https://0721.hk">回到现实世界 ↗</a></span></footer>
+</main>
+<script>
+const specimens=[
+["一扇拒绝被打开的门","它说自己是一扇门，但它更像是一个态度。点击“重新观测”，看看它今天愿不愿意配合。"],
+["一段正在躲避你的文字","它刚刚还在这里。你越认真看，它越决定换一种说法。"],
+["一枚没有用途的按钮","没有人要求它做任何事，但它坚持认为自己很重要。"],
+["来自昨天的错误消息","错误代码：你已经知道得太多了。建议喝水，然后继续浏览。"],
+["一个轻微偏离现实的坐标","它在地图上不存在，却准确指向你此刻浪费时间的地方。"],
+["一张暂时没有背面的纸","请不要翻面。我们还没决定背面应该是什么。"]
+];
+const title=document.querySelector("#title"),desc=document.querySelector("#desc"),num=document.querySelector(".artifact-no"),count=document.querySelector("#count"),card=document.querySelector("#artifact");
+let i=Math.floor(Math.random()*specimens.length),visits=1;
+function render(){title.textContent=specimens[i][0];desc.textContent=specimens[i][1];num.textContent="#"+String(i+1).padStart(3,"0");count.textContent=String(visits).padStart(6,"0");card.classList.remove("glitch");void card.offsetWidth;card.classList.add("glitch")}
+document.querySelector("#observe").addEventListener("click",()=>{i=(i+1)%specimens.length;visits++;render()});
+document.querySelector("#copy").addEventListener("click",async()=>{await navigator.clipboard?.writeText("2D.WTF specimen #"+String(i+1).padStart(3,"0"));document.querySelector("#copy").textContent="已复制（大概）";setTimeout(()=>document.querySelector("#copy").textContent="复制展品编号",1400)});
+render();
+</script>
+</body>
+</html>
