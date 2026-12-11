@@ -49,7 +49,8 @@ const code=()=>String(i+1).padStart(3,"0");
 function read(){
   const match=/^#e-(\d{3})$/.exec(location.hash);
   const n=match?Number(match[1]):0;
-  i=n>=1&&n<=exhibits.length?n-1:daily;
+  const linked=n>=1&&n<=exhibits.length;
+  i=linked?n-1:daily;
   const [title,desc,button]=exhibits[i];
   el("title").textContent=title;
   el("desc").textContent=desc;
@@ -57,6 +58,7 @@ function read(){
   probe.textContent=button;
   output.textContent="";
   seen=0;
+  return linked;
 }
 window.addEventListener("hashchange",read);
 el("observe").onclick=()=>{location.hash="e-"+String((i+1)%exhibits.length+1).padStart(3,"0")};
@@ -74,7 +76,7 @@ copy.onclick=async()=>{
 };
 probe.hidden=false;
 el("actions").hidden=false;
-read();
+if(read()) el("artifact").scrollIntoView({block:"start",behavior:"instant"});
 </script>
 </body>
 </html>
