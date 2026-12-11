@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d12">
+<meta name="robots" content="noindex">
+<title>404 · 不存在的展厅 | 2D.WTF</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(24px,8vw,96px);background:#0b0d12;color:#f4f0e8;font:1rem/1.7 ui-monospace,monospace}
+main{max-width:42rem;margin-inline:auto}
+h1{margin:.2em 0;font:clamp(2rem,7vw,4rem)/1.1 Georgia,serif;color:#d7ff3f}
+small{color:#63d8ff;letter-spacing:.12em}
+section{border:1px solid #39404e;padding:1.25rem;margin-block:2rem;background:#10131a}
+button{border:1px dashed #d7ff3f;padding:.6rem 1rem;font:inherit;background:transparent;color:#d7ff3f;min-height:44px;cursor:pointer}
+a{color:#63d8ff;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible{outline:2px solid #ff5c8a;outline-offset:4px}
+#receipt{margin-bottom:0}
+</style>
+</head>
+<body>
+<main>
+<small>2D.WTF / SPECIMEN #404</small>
+<h1>不存在的展厅</h1>
+<p>这个地址没有对应的页面。馆方刚好在这里设了个失物招领处。</p>
+<section aria-label="失物招领">
+<p>这里收留所有没能抵达目的地的地址。要给你的这张盖个章吗？</p>
+<button type="button" id="stamp" hidden>盖「查无此处」章</button>
+<p id="receipt" role="status"></p>
+<p id="shortcut" hidden><a href="/#e-005">带回一份不太准的地图 ↗</a></p>
+</section>
+<p><a href="/">回到博物馆首页 ↗</a></p>
+<script>
+const stamp=document.getElementById("stamp");
+const receipt=document.getElementById("receipt");
+const shortcut=document.getElementById("shortcut");
+const lines=[
+"已盖章：查无此处。恭喜，你现在有一张证明自己没来过的票。",
+"重复盖章：馆方确认：多盖几个章，这里也不会出现。"
+];
+let count=0;
+stamp.addEventListener("click",()=>{
+  receipt.textContent=lines[count++%lines.length];
+  shortcut.hidden=false;
+});
+stamp.hidden=false;
+</script>
+</main>
+</body>
+</html>
