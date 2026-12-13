@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>2d.wtf — Completely Normal Flat Webpage</title>
+    <meta name="description" content="A perfectly ordinary, totally stable 2D webpage. Please do not poke, slice, draw creatures on, or collapse the 2D plane." />
+    <meta property="og:title" content="2d.wtf" />
+    <meta property="og:description" content="A completely normal flat 2D webpage. Do not touch anything." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="world"></canvas>
+
+      <!-- Top HUD -->
+      <header class="hud-top" aria-label="Status bar">
+        <div class="hud-group">
+          <button id="brand-btn" class="pill pill-brand" title="2d.wtf">
+            <span class="dot-live" id="status-dot"></span>
+            <span class="brand-text">2d.wtf</span>
+          </button>
+          <div class="pill pill-telemetry" id="telemetry-pill" aria-live="polite">
+            <span id="dim-readout">DIM 2.00</span>
+            <span class="sep">·</span>
+            <span id="body-count">0 OBJ</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-controls">
+          <button id="btn-gravity" class="pill pill-btn" title="Cycle Gravity">
+            <span class="pill-label" id="gravity-label">G: 1.0</span>
+          </button>
+          <button id="btn-view" class="pill pill-btn" title="Cycle Visual Dimension">
+            <span class="pill-label" id="view-label">PAPER</span>
+          </button>
+          <button id="btn-flatten" class="pill pill-btn" title="Toggle 1D Flatten">
+            <span class="pill-label" id="flatten-label">1D</span>
+          </button>
+          <button id="btn-sound" class="pill pill-btn pill-icon" title="Toggle Sound" aria-pressed="true">
+            <span id="sound-icon">🔊</span>
+          </button>
+          <button id="btn-lang" class="pill pill-btn" title="Switch Language">
+            <span id="lang-label">中</span>
+          </button>
+          <button id="btn-snap" class="pill pill-btn pill-icon" title="Save PNG Snapshot">
+            <span>📸</span>
+          </button>
+          <button id="btn-reset" class="pill pill-btn pill-danger" title="Rebuild 2D Plane">
+            <span id="reset-label">↺</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Cheeky Toast -->
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <!-- Hint Pill (subtle contextual tip above dock) -->
+      <div id="tool-hint" class="tool-hint"></div>
+
+      <!-- Bottom Floating Tactile Tool Dock -->
+      <nav class="dock" id="dock" aria-label="2D Tools">
+        <button class="dock-btn active" data-tool="grab" id="tool-grab">
+          <span class="dock-ico">🖐</span>
+          <span class="dock-txt" data-i18n="toolGrab">GRAB</span>
+          <kbd>1</kbd>
+        </button>
+        <button class="dock-btn" data-tool="draw" id="tool-draw">
+          <span class="dock-ico">✏️</span>
+          <span class="dock-txt" data-i18n="toolDraw">ALIVE</span>
+          <kbd>2</kbd>
+        </button>
+        <button class="dock-btn" data-tool="slice" id="tool-slice">
+          <span class="dock-ico">✂️</span>
+          <span class="dock-txt" data-i18n="toolSlice">SLICE</span>
+          <kbd>3</kbd>
+        </button>
+        <button class="dock-btn" data-tool="vortex" id="tool-vortex">
+          <span class="dock-ico">🕳️</span>
+          <span class="dock-txt" data-i18n="toolVortex">VORTEX</span>
+          <kbd>4</kbd>
+        </button>
+        <button class="dock-btn" data-tool="spawn" id="tool-spawn">
+          <span class="dock-ico">📦</span>
+          <span class="dock-txt" data-i18n="toolSpawn">DROP</span>
+          <kbd>5</kbd>
+        </button>
+        <button class="dock-btn" data-tool="boom" id="tool-boom">
+          <span class="dock-ico">💥</span>
+          <span class="dock-txt" data-i18n="toolBoom">BOOM</span>
+          <kbd>6</kbd>
+        </button>
+      </nav>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
